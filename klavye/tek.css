@@ -1,0 +1,147 @@
+/* Inter fontunu kullan */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+body {
+    font-family: 'Inter', sans-serif;
+    overflow: hidden; /* Kaydırmayı engelle */
+}
+
+/* Harf-Yıldız Animasyonu için Temel Ayarlar */
+#star-letters {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background: #0d1117; /* Koyu uzay arka planı */
+}
+
+/* Yıldız Efekti Animasyonları */
+@keyframes drift {
+    0% { transform: translate(0, 0); opacity: 0.5; }
+    100% { transform: translate(100vw, 100vh); opacity: 0; }
+}
+
+#star-letters::before, #star-letters::after {
+    content: '';
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    top: -100%;
+    left: -100%;
+    background-repeat: repeat;
+    animation-iteration-count: infinite;
+}
+
+/* Katmanlar */
+#star-letters::before {
+    background-image: radial-gradient(circle, #ffffff33 1px, transparent 1px);
+    background-size: 80px 80px;
+    animation: drift 120s linear infinite;
+}
+
+#star-letters::after {
+    background-image: radial-gradient(circle, #ffffff66 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: drift 60s linear infinite reverse;
+}
+
+.star {
+    position: absolute;
+    color: #ffffff88;
+    font-size: 10px;
+    opacity: 0;
+    animation: twinkle 5s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.8); }
+    50% { opacity: 0.8; transform: scale(1); }
+}
+
+/* Ana konteyner stilini ve responsive ayarları güçlendiriyoruz */
+.test-container {
+    max-width: 1000px; /* Biraz genişlettik */
+    width: 90%;
+    min-height: 500px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    background: rgba(18, 26, 38, 0.8); /* Yarı şeffaf arka plan */
+}
+
+/* Ana Kategori Seçim Alanı */
+#main-category-tabs {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 8px; /* Kaydırma çubuğu için boşluk */
+}
+
+.category-btn {
+    display: inline-block;
+    margin-right: 8px;
+    min-width: 100px; /* Butonların minimum genişliği */
+    font-size: 0.875rem; /* text-sm */
+}
+
+/* Test metni alanı */
+#test-text {
+    line-height: 1.8;
+    min-height: 120px;
+    max-height: 150px; 
+    overflow: hidden;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.2);
+    font-size: 1.25rem;
+    white-space: pre-wrap;
+}
+
+/* Kelime bazlı modlar için satır yüksekliğini inceltme */
+#test-text.mode-words-compact {
+    line-height: 1.5; 
+    font-size: 1.15rem; 
+    letter-spacing: 0.5px; 
+}
+
+/* Kategori Butonları */
+.category-btn.active {
+    background-color: #3b82f6 !important; /* Mavi (active) */
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* Doğru ve Yanlış Harf Renkleri */
+.correct {
+    color: #8ce98c; /* Açık yeşil */
+}
+.incorrect {
+    color: #ff8c8c; /* Açık kırmızı */
+    background-color: #551111; /* Kırmızı arka plan */
+    border-radius: 4px;
+}
+.current {
+    background-color: #3b82f6; /* Mavi vurgu */
+    border-radius: 4px;
+    padding: 0 2px;
+    color: white;
+    transition: all 0.1s;
+}
+.input-active {
+    box-shadow: 0 0 0 4px #3b82f6; /* Mavi parlama */
+}
+
+/* Loading spinner CSS */
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #3b82f6;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    margin-right: 8px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
